@@ -1,72 +1,232 @@
 Script started on 2026-11-29 10:50:37+00:00 [TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="159" LINES="12"]
-[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mmkdir -p .devcontainer src/main/java/com/cloudlab/app src/test/java/com/cloudlab/app k8s .github/workfl[27m[7mo[27m[7mws[27m[A[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ mkdir -p .devcontainer src/main/java/com/cloudlab/app src/test/java/com/cloudlab/app k8s .github/workflows
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mecho "verification-log.txt" >> .gitignore[27m
-[7mecho "target/" >> .gitignore[27m[A[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ echo "verification-log.txt" >> .gitignore
-echo "target/" >> .gitignore
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mcat << 'EOF' > .devcontainer/devcontainer.json[27m
-[7m{[27m
-[7m  "name": "Cloud-Native CI/CD Lab Environment",[27m
-[7m  "image": "mcr.microsoft.com/devcontainers/java:17",[27m
-[7m  "features": {[27m
-[7m    "ghcr.io/devcontainers/features/docker-in-docker:2": {},[27m
-[7m    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {[27m
-[7m      "minikube": "none"[27m
-[7m    },[27m
-[7m    "ghcr.io/rio/features/k3d:1": {}[27m
-[7m  }[27m
-[7m}[27m
-[7mEOF[27m[A[A[A[A[A[A[A[A[A[A[A[A[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > .devcontainer/devcontainer.json
-{
-  "name": "Cloud-Native CI/CD Lab Environment",
-  "image": "mcr.microsoft.com/devcontainers/java:17",
-  "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
-      "minikube": "none"
-    },
-    "ghcr.io/rio/features/k3d:1": {}
-  }
-}
-EOF
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > pom.xml
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <parent>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.2.5</version>
-  </parent>
-  <groupId>com.cloudlab</groupId>
-  <artifactId>order-service</artifactId>  <version>1.0.0</version>  <properties>    <java.version>17</java.version>  </properties>  <dependencies>    <dependency>      <groupId>org.springframework.boot</groupId>      <artifactId>spring-boot-starter-web</artifactId>    </dependency>    <dependency>      <groupId>org.springframework.boot</groupId>      <artifactId>spring-boot-starter-test</artifactId>      <scope>test</scope>    </dependency>[7m  </dependencies>[27m[7m  <build>[27m[7m    <finalName>order-service</finalName>[27m[7m    <plugins>[27m[7m      <plugin>[27m[7m        <groupId>org.springframework.boot</groupId>[27m[7m        <artifactId>spring-boot-maven-plugin</artifactId>[27m[7m      </plugin>[27m[7m    </plugins>[27m[7m  </build>[27m[7m</project>[27m[7mEOF[27m  </dependencies>  <build>    <finalName>order-service</finalName>    <plugins>      <plugin>        <groupId>org.springframework.boot</groupId>        <artifactId>spring-boot-maven-plugin</artifactId>      </plugin>    </plugins>  </build></project>EOF
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > src/main/java/com/cloudlab/app/OrderApplication.java
-package com.cloudlab.app;
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mmkdir -p .devcontainer src/main/java/com/cloudlab/app src/test/java/com/cloudlab/app k8s .github/workfl[27m[7mo[27m[7mws[27m[A
+[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ mkdir -p .devcontainer src/main/java/com/cloudlab/app src/test/java/com/cloudlab/app k8s .github/workflows
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mecho "verification-log.txt" >> .gitignore[27m
 
-import java.util.Map;
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+[7mecho "target/" >> .gitignore[27m[A
+[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ echo "verification-log.txt" >> .gitignore
 
-@SpringBootApplication
-@RestController
-public class OrderApplication {    public static void main(String[] args) {        SpringApplication.run(OrderApplication.class, args);    }[7m    @GetMapping("/api/v1/status")[27m[7m    public Map<String, String> getStatus() {[27m[7m        String version = System.getenv().getOrDefault("APP_VERSION", "1.0.0-local");[27m[7m        return Map.of("service", "order-service", "status", "OPERATIONAL", "version", version);[27m[7m    }[27m[7m    @GetMapping("/healthz")[27m[7m    public Map<String, String> healthz() {[27m[7m        return Map.of("probe", "READY");[27m[7m    }[27m[7m}[27m[7mEOF[27m    @GetMapping("/api/v1/status")    public Map<String, String> getStatus() {        String version = System.getenv().getOrDefault("APP_VERSION", "1.0.0-local");        return Map.of("service", "order-service", "status", "OPERATIONAL", "version", version);    }    @GetMapping("/healthz")    public Map<String, String> healthz() {        return Map.of("probe", "READY");    }}EOF
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > src/test/java/com/cloudlab/app/OrderApplicationTest.java
-package com.cloudlab.app;
+echo "target/" >> .gitignore
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mcat << 'EOF' > .devcontainer/devcontainer.json[27m
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+[7m{[27m
 
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.web.servlet.MockMvc;@SpringBootTest@AutoConfigureMockMvcclass OrderApplicationTest {    @Autowired    private MockMvc mockMvc;    @Test    void shouldReturnOperationalStatus() throws Exception {        mockMvc.perform(get("/api/v1/status"))               .andExpect(status().isOk())[7m               .andExpect(jsonPath("$.service").value("order-service"))[27m[7m               .andExpect(jsonPath("$.status").value("OPERATIONAL"));[27m[7m    }[27m[7m    @Test[27m[7m    void shouldPassHealthProbe() throws Exception {[27m[7m        mockMvc.perform(get("/healthz"))[27m[7m               .andExpect(status().isOk())[27m[7m               .andExpect(jsonPath("$.probe").value("READY"));[27m[7m    }[27m[7m}[27m[7mEOF[27m               .andExpect(jsonPath("$.service").value("order-service"))               .andExpect(jsonPath("$.status").value("OPERATIONAL"));    }    @Test    void shouldPassHealthProbe() throws Exception {        mockMvc.perform(get("/healthz"))               .andExpect(status().isOk())               .andExpect(jsonPath("$.probe").value("READY"));    }}EOF
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mmvn -B clean test[27mmvn -B clean test
-[?2004l[INFO] Scanning for projects...
+[7m  "name": "Cloud-Native CI/CD Lab Environment",[27m
+
+[7m  "image": "mcr.microsoft.com/devcontainers/java:17",[27m
+
+[7m  "features": {[27m
+
+[7m    "ghcr.io/devcontainers/features/docker-in-docker:2": {},[27m
+
+[7m    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {[27m
+
+[7m      "minikube": "none"[27m
+
+[7m    },[27m
+
+[7m    "ghcr.io/rio/features/k3d:1": {}[27m
+
+[7m  }[27m
+
+[7m}[27m
+
+[7mEOF[27m[A[A[A[A[A[A[A[A[A[A[A[A
+[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > .devcontainer/devcontainer.json
+
+{
+
+  "name": "Cloud-Native CI/CD Lab Environment",
+
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+
+  "features": {
+
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+
+      "minikube": "none"
+
+    },
+
+    "ghcr.io/rio/features/k3d:1": {}
+
+  }
+
+}
+
+EOF
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > pom.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+
+    <groupId>org.springframework.boot</groupId>
+
+    <artifactId>spring-boot-starter-parent</artifactId>
+
+    <version>3.2.5</version>
+
+  </parent>
+
+  <groupId>com.cloudlab</groupId>
+
+  <artifactId>order-service</artifactId>
+  <version>1.0.0</version>
+  <properties>
+    <java.version>17</java.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+[7m  </dependencies>[27m
+[7m  <build>[27m
+[7m    <finalName>order-service</finalName>[27m
+[7m    <plugins>[27m
+[7m      <plugin>[27m
+[7m        <groupId>org.springframework.boot</groupId>[27m
+[7m        <artifactId>spring-boot-maven-plugin</artifactId>[27m
+[7m      </plugin>[27m
+[7m    </plugins>[27m
+[7m  </build>[27m
+[7m</project>[27m
+[7mEOF[27m
+  </dependencies>
+  <build>
+    <finalName>order-service</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+EOF
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > src/main/java/com/cloudlab/app/OrderApplication.java
+
+package com.cloudlab.app;
+
+
+import java.util.Map;
+
+import org.springframework.boot.SpringApplication;
+
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import org.springframework.web.bind.annotation.GetMapping;
+
+import org.springframework.web.bind.annotation.RestController;
+
+
+@SpringBootApplication
+
+@RestController
+
+public class OrderApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(OrderApplication.class, args);
+    }
+[7m    @GetMapping("/api/v1/status")[27m
+[7m    public Map<String, String> getStatus() {[27m
+[7m        String version = System.getenv().getOrDefault("APP_VERSION", "1.0.0-local");[27m
+[7m        return Map.of("service", "order-service", "status", "OPERATIONAL", "version", version);[27m
+[7m    }[27m
+[7m    @GetMapping("/healthz")[27m
+[7m    public Map<String, String> healthz() {[27m
+[7m        return Map.of("probe", "READY");[27m
+[7m    }[27m
+[7m}[27m
+[7mEOF[27m
+    @GetMapping("/api/v1/status")
+    public Map<String, String> getStatus() {
+        String version = System.getenv().getOrDefault("APP_VERSION", "1.0.0-local");
+        return Map.of("service", "order-service", "status", "OPERATIONAL", "version", version);
+    }
+    @GetMapping("/healthz")
+    public Map<String, String> healthz() {
+        return Map.of("probe", "READY");
+    }
+}
+EOF
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > src/test/java/com/cloudlab/app/OrderApplicationTest.java
+
+package com.cloudlab.app;
+
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+
+import org.junit.jupiter.api.Test;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+
+import org.springframework.boot.test.context.SpringBootTest;
+
+import org.springframework.test.web.servlet.MockMvc;
+@SpringBootTest
+@AutoConfigureMockMvc
+class OrderApplicationTest {
+    @Autowired
+    private MockMvc mockMvc;
+    @Test
+    void shouldReturnOperationalStatus() throws Exception {
+        mockMvc.perform(get("/api/v1/status"))
+               .andExpect(status().isOk())
+[7m               .andExpect(jsonPath("$.service").value("order-service"))[27m
+[7m               .andExpect(jsonPath("$.status").value("OPERATIONAL"));[27m
+[7m    }[27m
+[7m    @Test[27m
+[7m    void shouldPassHealthProbe() throws Exception {[27m
+[7m        mockMvc.perform(get("/healthz"))[27m
+[7m               .andExpect(status().isOk())[27m
+[7m               .andExpect(jsonPath("$.probe").value("READY"));[27m
+[7m    }[27m
+[7m}[27m
+[7mEOF[27m
+               .andExpect(jsonPath("$.service").value("order-service"))
+               .andExpect(jsonPath("$.status").value("OPERATIONAL"));
+    }
+    @Test
+    void shouldPassHealthProbe() throws Exception {
+        mockMvc.perform(get("/healthz"))
+               .andExpect(status().isOk())
+               .andExpect(jsonPath("$.probe").value("READY"));
+    }
+}
+EOF
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mmvn -B clean test[27mmvn -B clean test
+[?2004l
+[INFO] Scanning for projects...
 [INFO] Loaded 24676 auto-discovered prefixes for remote repository central (prefixes-central.txt)
 [INFO] Downloading from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/3.2.5/spring-boot-starter-parent-3.2.5.pom
 [INFO] Downloaded from central: https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/3.2.5/spring-boot-starter-parent-3.2.5.pom (13 kB at 367 kB/s)
@@ -876,21 +1036,56 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 [INFO] Total time:  19.532 s
 [INFO] Finished at: 2026-11-29T11:13:56Z
 [INFO] ------------------------------------------------------------------------
-[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > .dockerignore
-target/
-.git/
-.github/
-k8s/
-*.md
-verification-log.txt
-EOF
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > .dockerignore
 
-cat << 'EOF' > Dockerfile
-FROM maven:3.9.6-eclipse-temurin-17-alpine AS builder
-WORKDIR /workspace
-COPY pom.xml .[7mRUN mvn -B dependency:go-offline[27m[7mCOPY src ./src[27m[7mRUN mvn -B clean package -DskipTests[27m[7mFROM eclipse-temurin:17-jre-alpine AS runtime[27m[7mWORKDIR /app[27m[7mRUN addgroup -S appgroup && adduser -S appuser -G appgroup[27m[7mCOPY --from=builder /workspace/target/order-service.jar /app/order-service.jar[27m[7mUSER appuser[27m[7mEXPOSE 8080[27m[7mENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/order-service.jar"][27m[7mEOF[27mRUN mvn -B dependency:go-offlineCOPY src ./srcRUN mvn -B clean package -DskipTestsFROM eclipse-temurin:17-jre-alpine AS runtimeWORKDIR /appRUN addgroup -S appgroup && adduser -S appuser -G appgroupCOPY --from=builder /workspace/target/order-service.jar /app/order-service.jarUSER appuserEXPOSE 8080ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/order-service.jar"]EOF
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mdocker build -t order-service:1.0.0-local .[27mdocker build -t order-service:1.0.0-local .
-[?2004l[1A[1B[0G[?25l[+] Building 0.0s (0/1)                                                                                                                         docker:default
+target/
+
+.git/
+
+.github/
+
+k8s/
+
+*.md
+
+verification-log.txt
+
+EOF
+
+
+cat << 'EOF' > Dockerfile
+
+FROM maven:3.9.6-eclipse-temurin-17-alpine AS builder
+
+WORKDIR /workspace
+
+COPY pom.xml .
+[7mRUN mvn -B dependency:go-offline[27m
+[7mCOPY src ./src[27m
+[7mRUN mvn -B clean package -DskipTests[27m
+[7mFROM eclipse-temurin:17-jre-alpine AS runtime[27m
+[7mWORKDIR /app[27m
+[7mRUN addgroup -S appgroup && adduser -S appuser -G appgroup[27m
+[7mCOPY --from=builder /workspace/target/order-service.jar /app/order-service.jar[27m
+[7mUSER appuser[27m
+[7mEXPOSE 8080[27m
+[7mENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/order-service.jar"][27m
+[7mEOF[27m
+RUN mvn -B dependency:go-offline
+COPY src ./src
+RUN mvn -B clean package -DskipTests
+FROM eclipse-temurin:17-jre-alpine AS runtime
+WORKDIR /app
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+COPY --from=builder /workspace/target/order-service.jar /app/order-service.jar
+USER appuser
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/order-service.jar"]
+EOF
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mdocker build -t order-service:1.0.0-local .[27mdocker build -t order-service:1.0.0-local .
+[?2004l
+[1A[1B[0G[?25l[+] Building 0.0s (0/1)                                                                                                                         docker:default
 [?25h[1A[0G[?25l[+] Building 0.2s (1/3)                                                                                                                         docker:default
 [34m => [internal] load build definition from Dockerfile                                                                                                      0.0s
 [0m[34m => => transferring dockerfile: 546B                                                                                                                      0.0s
@@ -6283,51 +6478,171 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 [0m[34m => => exporting manifest list sha256:402817453364eb46f14ce4712c1b697921e07535f3fff58eb5f288a5f70b3273                                                    0.0s
 [0m[34m => => naming to docker.io/library/order-service:1.0.0-local                                                                                              0.0s
 [0m[34m => => unpacking to docker.io/library/order-service:1.0.0-local                                                                                           1.9s
-[0m[?25h[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mdocker run -d --name test-order -p 8080:8080 -e APP_VERSION=1.0.0-local order-service:1.0.0-local[27m
+[0m[?25h[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mdocker run -d --name test-order -p 8080:8080 -e APP_VERSION=1.0.0-local order-service:1.0.0-local[27m
 
-[7msleep 10[27m
 
-[7mcurl -s http://localhost:8080/api/v1/status[27m
-[7mecho[27m
+[7msleep 10[27m
 
-[7mcurl -s http://localhost:8080/healthz[27m
-[7mecho[27m
 
-[7mdocker exec test-order whoami[27m
-[7mdocker ps[27m[A[A[A[A[A[A[A[A[A[A[A[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ docker run -d --name test-order -p 8080:8080 -e APP_VERSION=1.0.0-local order-service:1.0.0-local
+[7mcurl -s http://localhost:8080/api/v1/status[27m
 
-sleep 10
+[7mecho[27m
 
-curl -s http://localhost:8080/api/v1/status
-echo
 
-curl -s http://localhost:8080/healthz
-echo
+[7mcurl -s http://localhost:8080/healthz[27m
 
-docker exec test-order whoami
-docker ps
-[?2004l44c514a38a765c17966cfed716a60006f84e50a56f64a714991674616fb633a5
+[7mecho[27m
+
+
+[7mdocker exec test-order whoami[27m
+
+[7mdocker ps[27m[A[A[A[A[A[A[A[A[A[A[A
+[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ docker run -d --name test-order -p 8080:8080 -e APP_VERSION=1.0.0-local order-service:1.0.0-local
+
+
+sleep 10
+
+
+curl -s http://localhost:8080/api/v1/status
+
+echo
+
+
+curl -s http://localhost:8080/healthz
+
+echo
+
+
+docker exec test-order whoami
+
+docker ps
+[?2004l
+44c514a38a765c17966cfed716a60006f84e50a56f64a714991674616fb633a5
 {"version":"1.0.0-local","service":"order-service","status":"OPERATIONAL"}
 {"probe":"READY"}
 appuser
 CONTAINER ID   IMAGE                       COMMAND                  CREATED          STATUS          PORTS                                         NAMES
 44c514a38a76   order-service:1.0.0-local   "java -XX:+UseContai…"   11 seconds ago   Up 10 seconds   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp   test-order
-[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mdocker rm -f test-order[27mdocker rm -f test-order
-[?2004ltest-order
-[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > .github/workflows/ci-cd.yml
-name: Cloud-Native CI/CD Pipeline
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mdocker rm -f test-order[27mdocker rm -f test-order
+[?2004l
+test-order
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ cat << 'EOF' > .github/workflows/ci-cd.yml
 
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+name: Cloud-Native CI/CD Pipeline
 
-env:
-  REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}jobs:  unit-test:    name: "Stage 1: Compile & JUnit 5 Quality Gate"    runs-on: ubuntu-latest    steps:      - uses: actions/checkout@v4      - uses: actions/setup-java@v4        with:          java-version: '17'          distribution: 'temurin'          cache: 'maven'      - name: Execute Automated Unit Tests        run: mvn -B clean test  build-and-push:    name: "Stage 2: Build & Publish Immutable Image"    needs: unit-test    if: github.event_name == 'push' && github.ref == 'refs/heads/main'    runs-on: ubuntu-latest    permissions:      contents: read      packages: write    outputs:      short_sha: ${{ steps.vars.outputs.short_sha }}    steps:      - uses: actions/checkout@v4      - name: Compute Short Git SHA Tag        id: vars        run: echo "short_sha=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT      - name: Authenticate with GHCR        uses: docker/login-action@v3        with:          registry: ${{ env.REGISTRY }}          username: ${{ github.actor }}          password: ${{ secrets.GITHUB_TOKEN }}      - name: Build and Push Multi-Stage Image        run: |          IMAGE_URI="${REGISTRY}/${IMAGE_NAME,,}:${{ steps.vars.outputs.short_sha }}"          docker build -t "${IMAGE_URI}" .          docker push "${IMAGE_URI}"  deploy-k3d:    name: "Stage 3: Rolling Deployment & Smoke Verification"    needs: build-and-push    runs-on: ubuntu-latest    permissions:      contents: read      packages: read    steps:      - uses: actions/checkout@v4      - name: Provision Ephemeral k3d Kubernetes Cluster        run: |          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash          k3d cluster create cicd-lab -p "8081:30080@server:0" --wait      - name: Authenticate with GHCR        uses: docker/login-action@v3        with:          registry: ${{ env.REGISTRY }}          username: ${{ github.actor }}          password: ${{ secrets.GITHUB_TOKEN }}      - name: Deploy Application & Verify Rollout Status        env:          IMAGE_URI: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.short_sha }}          SHORT_SHA: ${{ needs.build-and-push.outputs.short_sha }}        run: |          IMAGE_LOWER=$(echo "${IMAGE_URI}" | tr '[:upper:]' '[:lower:]')          docker pull "${IMAGE_LOWER}"          k3d image import "${IMAGE_LOWER}" -c cicd-lab          sed -e "s|IMAGE_PLACEHOLDER|${IMAGE_LOWER}|g" \              -e "s|VERSION_PLACEHOLDER|${SHORT_SHA}|g" k8s/deployment.yaml | kubectl apply -f -          kubectl rollout status deployment/order-service --timeout=180s          kubectl get pods -l app=order-service -o wide[7m      - name: Execute Post-Deployment HTTP Smoke Test[27m[7m        run: |[27m[7m          for i in {1..10}; do[27m[7m            RESPONSE=$(curl -s http://localhost:8081/api/v1/status || true)[27m[7m            if echo "${RESPONSE}" | grep -q "OPERATIONAL"; then[27m[7m              echo "Smoke Test Passed: ${RESPONSE}" && exit 0[27m[7m            fi[27m[7m            sleep 3[27m[7m          done[27m[7m          echo "Smoke Test Failed!" && exit 1[27m[7mEOF[27m      - name: Execute Post-Deployment HTTP Smoke Test        run: |          for i in {1..10}; do            RESPONSE=$(curl -s http://localhost:8081/api/v1/status || true)            if echo "${RESPONSE}" | grep -q "OPERATIONAL"; then              echo "Smoke Test Passed: ${RESPONSE}" && exit 0            fi            sleep 3          done          echo "Smoke Test Failed!" && exit 1EOF
-[?2004l[?2004h[0;32m@AnirudhChawla-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mcat .github/workflows/ci-cd.yml[27mcat .github/workflows/ci-cd.yml
-[?2004lname: Cloud-Native CI/CD Pipeline
+
+on:
+
+  push:
+
+    branches: ["main"]
+
+  pull_request:
+
+    branches: ["main"]
+
+
+env:
+
+  REGISTRY: ghcr.io
+
+  IMAGE_NAME: ${{ github.repository }}
+jobs:
+  unit-test:
+    name: "Stage 1: Compile & JUnit 5 Quality Gate"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+      - name: Execute Automated Unit Tests
+        run: mvn -B clean test
+  build-and-push:
+    name: "Stage 2: Build & Publish Immutable Image"
+    needs: unit-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      short_sha: ${{ steps.vars.outputs.short_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compute Short Git SHA Tag
+        id: vars
+        run: echo "short_sha=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+      - name: Authenticate with GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and Push Multi-Stage Image
+        run: |
+          IMAGE_URI="${REGISTRY}/${IMAGE_NAME,,}:${{ steps.vars.outputs.short_sha }}"
+          docker build -t "${IMAGE_URI}" .
+          docker push "${IMAGE_URI}"
+  deploy-k3d:
+    name: "Stage 3: Rolling Deployment & Smoke Verification"
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Provision Ephemeral k3d Kubernetes Cluster
+        run: |
+          curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
+          k3d cluster create cicd-lab -p "8081:30080@server:0" --wait
+      - name: Authenticate with GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Deploy Application & Verify Rollout Status
+        env:
+          IMAGE_URI: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.short_sha }}
+          SHORT_SHA: ${{ needs.build-and-push.outputs.short_sha }}
+        run: |
+          IMAGE_LOWER=$(echo "${IMAGE_URI}" | tr '[:upper:]' '[:lower:]')
+          docker pull "${IMAGE_LOWER}"
+          k3d image import "${IMAGE_LOWER}" -c cicd-lab
+          sed -e "s|IMAGE_PLACEHOLDER|${IMAGE_LOWER}|g" \
+              -e "s|VERSION_PLACEHOLDER|${SHORT_SHA}|g" k8s/deployment.yaml | kubectl apply -f -
+          kubectl rollout status deployment/order-service --timeout=180s
+          kubectl get pods -l app=order-service -o wide
+[7m      - name: Execute Post-Deployment HTTP Smoke Test[27m
+[7m        run: |[27m
+[7m          for i in {1..10}; do[27m
+[7m            RESPONSE=$(curl -s http://localhost:8081/api/v1/status || true)[27m
+[7m            if echo "${RESPONSE}" | grep -q "OPERATIONAL"; then[27m
+[7m              echo "Smoke Test Passed: ${RESPONSE}" && exit 0[27m
+[7m            fi[27m
+[7m            sleep 3[27m
+[7m          done[27m
+[7m          echo "Smoke Test Failed!" && exit 1[27m
+[7mEOF[27m
+      - name: Execute Post-Deployment HTTP Smoke Test
+        run: |
+          for i in {1..10}; do
+            RESPONSE=$(curl -s http://localhost:8081/api/v1/status || true)
+            if echo "${RESPONSE}" | grep -q "OPERATIONAL"; then
+              echo "Smoke Test Passed: ${RESPONSE}" && exit 0
+            fi
+            sleep 3
+          done
+          echo "Smoke Test Failed!" && exit 1
+EOF
+[?2004l
+[?2004h[0;32m@vikranrana-7 [0m➜ [1;34m/workspaces/CAD-LAB-10-CICD [0;36m([1;31mmain[0;36m) [0m$ [7mcat .github/workflows/ci-cd.yml[27mcat .github/workflows/ci-cd.yml
+[?2004l
+name: Cloud-Native CI/CD Pipeline
 
 on:
   push:
